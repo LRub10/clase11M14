@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+  <h1>Listado de Posts</h1>
+
+  <form method="get">
+    <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Buscar..." />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <hr />
+  {% if posts %}
+    <ul>
+      {% for p in posts %}
+        <li>
+          <a href="{% url 'post_detail' p.id %}">{{ p.title }}</a>
+          — {{ p.created_at }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay resultados.</p>
+  {% endif %}
+{% endblock %}
